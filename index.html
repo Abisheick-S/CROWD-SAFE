@@ -1,0 +1,210 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CrowdSafe | Welcome</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            color: #172554;
+        }
+
+        header {
+            background: #172554;
+            color: white;
+            padding: 22px 7%;
+        }
+
+        header h2 {
+            margin: 0;
+            font-size: 26px;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 65px 20px 35px;
+        }
+
+        .hero h1 {
+            font-size: 38px;
+            margin-bottom: 12px;
+        }
+
+        .hero p {
+            color: #64748b;
+            font-size: 17px;
+            line-height: 1.6;
+        }
+
+        .choices {
+            max-width: 900px;
+            margin: 35px auto 70px;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+        }
+
+        .choice {
+            background: white;
+            padding: 35px;
+            border-radius: 16px;
+            box-shadow: 0 5px 20px #0001;
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        .choice:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px #0002;
+        }
+
+        .choice .icon {
+            font-size: 55px;
+        }
+
+        .choice h2 {
+            color: #172554;
+        }
+
+        .choice p {
+            color: #64748b;
+            line-height: 1.6;
+            min-height: 50px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 13px 25px;
+            background: #2563eb;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+            margin-top: 15px;
+        }
+
+        .btn:hover {
+            background: #1d4ed8;
+        }
+
+        .admin {
+            border-top: 5px solid #16a34a;
+        }
+
+        .user {
+            border-top: 5px solid #2563eb;
+        }
+
+        footer {
+            background: #172554;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        @media(max-width: 650px) {
+            .choices {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h1 {
+                font-size: 29px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>🛡 CrowdSafe</h2>
+    <p>Smart Crowd Management & Emergency Navigation</p>
+</header>
+
+<section class="hero">
+    <h1>Welcome to CrowdSafe</h1>
+
+    <p>
+        A smart platform for managing public events,
+        crowd safety and emergency navigation.
+        <br>
+        Please select your role to continue.
+    </p>
+</section>
+
+<section class="choices">
+
+    
+<div class="choice admin">
+
+    <div class="icon">👤</div>
+
+    <h2>Meeting Creator</h2>
+
+    <p>
+        Register your account, create your own meeting
+        and manage emergency locations, police,
+        medical facilities, food and safety exits.
+    </p>
+
+    <a href="{{ url_for('creator_login') }}" class="btn">
+        🔐 Creator Login
+    </a>
+
+    <br>
+
+</div>
+
+
+    <div class="choice user">
+
+        <div class="icon">👥</div>
+
+        <h2>Public User</h2>
+
+        <p>
+            Enter your event access code to view
+            the event map, emergency facilities
+            and navigation information.
+        </p>
+
+       
+
+<a href="{{ url_for('public_access') }}"
+   style="
+       display: inline-block;
+       background-color: #2563eb;
+       color: white;
+       padding: 14px 28px;
+       border-radius: 9px;
+       text-decoration: none;
+       font-size: 16px;
+       font-weight: bold;
+       margin-top: 15px;
+       border: none;
+       cursor: pointer;
+   ">
+   👥 Public User Access
+</a>
+
+
+
+    </div>
+
+</section>
+<footer>
+    CrowdSafe © 2026 | Smart Crowd Management System
+</footer>
+
+</body>
+</html>
