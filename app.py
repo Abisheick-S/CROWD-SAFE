@@ -485,6 +485,46 @@ def creator_reports():
         meeting=meeting
     )
 
+@app.route("/creator-reports/update-status", methods=["POST"])
+def update_creator_report_status():
+
+    if not session.get("creator_id"):
+        return redirect(url_for("creator_login"))
+
+    report_id = request.form.get("report_id")
+    new_status = request.form.get("status")
+
+    allowed_statuses = ["Pending", "In Progress", "Resolved"]
+
+    if new_status not in allowed_statuses:
+        flash("Invalid report status.")
+        return redirect(url_for("creator_reports"))
+
+    connection = get_database_connection()
+
+    meeting = connection.execute("""
+        SELECT id FROM events
+        WHERE creator_id = ?
+    """, (session["creator_id"],)).fetchone()
+
+    if not meeting:
+        connection.close()
+        flash("Meeting not found.")
+        return redirect(url_for("creator_dashboard"))
+
+    connection.execute("""
+        UPDATE emergency_reports
+        SET status = ?
+        WHERE id = ? AND event_id = ?
+    """, (new_status, report_id, meeting["id"]))
+
+    connection.commit()
+    connection.close()
+
+    flash("Emergency report status updated successfully!")
+
+    return redirect(url_for("creator_reports"))
+
 
 
 @app.route("/creator-locations/add", methods=["GET", "POST"])
