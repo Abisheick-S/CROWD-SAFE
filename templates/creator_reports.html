@@ -1,4 +1,4 @@
-
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -42,11 +42,51 @@
 
         .status {
             font-weight: bold;
+        }
+
+        .pending {
             color: #b45309;
+        }
+
+        .progress {
+            color: #2563eb;
+        }
+
+        .resolved {
+            color: #15803d;
+        }
+
+        select {
+            padding: 10px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            margin-right: 8px;
+            font-size: 14px;
+        }
+
+        .update-btn {
+            background: #2563eb;
+            color: white;
+            padding: 10px 16px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .update-btn:hover {
+            background: #1d4ed8;
         }
 
         .empty {
             color: #64748b;
+        }
+
+        .flash {
+            background: #dcfce7;
+            color: #166534;
+            padding: 12px;
+            border-radius: 6px;
+            margin-bottom: 15px;
         }
     </style>
 </head>
@@ -65,6 +105,12 @@
         </a>
     </div>
 
+    {% with messages = get_flashed_messages() %}
+        {% for message in messages %}
+            <div class="flash">{{ message }}</div>
+        {% endfor %}
+    {% endwith %}
+
     {% if reports %}
 
         {% for report in reports %}
@@ -80,13 +126,58 @@
 
             <p>
                 <strong>Status:</strong>
-                <span class="status">{{ report['status'] }}</span>
+
+                {% if report['status'] == 'Pending' %}
+                    <span class="status pending">Pending</span>
+                {% elif report['status'] == 'In Progress' %}
+                    <span class="status progress">In Progress</span>
+                {% elif report['status'] == 'Resolved' %}
+                    <span class="status resolved">Resolved</span>
+                {% else %}
+                    <span class="status">{{ report['status'] }}</span>
+                {% endif %}
             </p>
 
             <p>
                 <strong>Reported Date:</strong>
                 {{ report['created_at'] }}
             </p>
+
+            <hr>
+
+            <h4>Update Report Status</h4>
+
+            <form method="POST"
+                  action="{{ url_for('update_creator_report_status') }}">
+
+                <input type="hidden"
+                       name="report_id"
+                       value="{{ report['id'] }}">
+
+                <select name="status" required>
+
+                    <option value="Pending"
+                        {% if report['status'] == 'Pending' %}selected{% endif %}>
+                        Pending
+                    </option>
+
+                    <option value="In Progress"
+                        {% if report['status'] == 'In Progress' %}selected{% endif %}>
+                        In Progress
+                    </option>
+
+                    <option value="Resolved"
+                        {% if report['status'] == 'Resolved' %}selected{% endif %}>
+                        Resolved
+                    </option>
+
+                </select>
+
+                <button type="submit" class="update-btn">
+                    Update Status
+                </button>
+
+            </form>
 
         </div>
 
@@ -104,3 +195,4 @@
 
 </body>
 </html>
+```
