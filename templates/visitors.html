@@ -1,0 +1,281 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CrowdSafe - Visitor Management</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 30px;
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            color: #1e293b;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        h1 {
+            color: #1d4ed8;
+            margin: 0;
+        }
+
+        .back {
+            background: #1e293b;
+            color: white;
+            padding: 11px 18px;
+            border-radius: 7px;
+            text-decoration: none;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            box-shadow: 0 3px 12px #00000010;
+        }
+
+        h2 {
+            margin-top: 0;
+            font-size: 21px;
+        }
+
+        input {
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            margin: 5px;
+            min-width: 220px;
+        }
+
+        button {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            background: #2563eb;
+            color: white;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        .search-button {
+            background: #0f766e;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        th, td {
+            padding: 14px;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        th {
+            background: #eff6ff;
+            color: #1e40af;
+        }
+
+        .edit {
+            color: #2563eb;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .delete {
+            background: #dc2626;
+            padding: 8px 12px;
+            font-size: 12px;
+        }
+
+        .message {
+            background: #dcfce7;
+            color: #166534;
+            padding: 12px;
+            border-radius: 6px;
+            margin-bottom: 15px;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        @media(max-width: 600px) {
+            body {
+                padding: 15px;
+            }
+
+            input {
+                width: 100%;
+                margin: 7px 0;
+            }
+
+            button {
+                margin-top: 5px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <h1>CrowdSafe - Visitor Management</h1>
+        <a href="{{ url_for('management') }}" class="back">
+    ← Management Dashboard
+</a>
+    </div>
+
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            {% for message in messages %}
+                <div class="message">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <!-- ADD VISITOR -->
+    <div class="card">
+        <h2>+ Add New Visitor</h2>
+
+        <form action="/visitors/add" method="POST">
+
+            <input
+                type="text"
+                name="name"
+                placeholder="Enter visitor name"
+                required
+            >
+
+            <input
+                type="email"
+                name="email"
+                placeholder="Enter email address"
+            >
+
+            <button type="submit">Add Visitor</button>
+
+        </form>
+    </div>
+
+    <!-- SEARCH VISITORS -->
+    <div class="card">
+        <h2>Search Visitors</h2>
+
+        <form action="/visitors" method="GET">
+
+            <input
+                type="text"
+                name="search"
+                placeholder="Search by name or email"
+                value="{{ search }}"
+            >
+
+            <button type="submit" class="search-button">
+                Search
+            </button>
+
+            <a href="/visitors">Clear</a>
+
+        </form>
+    </div>
+
+    <!-- VISITOR LIST -->
+    <div class="card">
+
+        <h2>Registered Visitors</h2>
+
+        <div class="table-wrapper">
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Visitor Name</th>
+                        <th>Email Address</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for visitor in visitors %}
+
+                    <tr>
+                        <td>{{ visitor.id }}</td>
+
+                        <td>{{ visitor.name }}</td>
+
+                        <td>{{ visitor.email or 'Not provided' }}</td>
+
+                        <td>
+                            <a
+                                href="/visitors/edit/{{ visitor.id }}"
+                                class="edit"
+                            >
+                                Edit
+                            </a>
+
+                            &nbsp;
+
+                            <form
+                                action="/visitors/delete/{{ visitor.id }}"
+                                method="POST"
+                                style="display:inline;"
+                                onsubmit="return confirm('Delete this visitor?');"
+                            >
+                                <button type="submit" class="delete">
+                                    Delete
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+
+                    {% else %}
+
+                    <tr>
+                        <td colspan="4">
+                            No visitors found.
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+            </table>
+
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,192 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CrowdSafe | Management</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            color: #172554;
+        }
+
+        header {
+            background: #172554;
+            color: white;
+            padding: 25px;
+        }
+
+        header a {
+            color: white;
+            text-decoration: none;
+        }
+
+        main {
+            padding: 25px;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .stats, .modules {
+            display: grid;
+            grid-template-columns:
+                repeat(auto-fit, minmax(210px, 1fr));
+            gap: 20px;
+            margin: 20px 0 35px;
+        }
+
+        .card, .module {
+            background: white;
+            padding: 22px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px #0001;
+        }
+
+        .card h2 {
+            font-size: 32px;
+            color: #2563eb;
+        }
+
+        .module {
+            text-decoration: none;
+            color: #172554;
+            transition: 0.2s;
+        }
+
+        .module:hover {
+            transform: translateY(-4px);
+            background: #eff6ff;
+        }
+
+        .module h3 {
+            color: #2563eb;
+        }
+
+        .module p {
+            color: #64748b;
+        }
+    </style>
+</head>
+
+<body>
+
+
+<main>
+
+    <h2>Management Overview</h2>
+    <div style="
+    background: #dbeafe;
+    padding: 20px;
+    margin: 20px 0;
+    border-radius: 10px;
+">
+
+    <h2>👤 MEETING CREATOR TEST</h2>
+
+    <p>Create New Account or Login</p>
+
+    <a href="/creator-register">
+        Create New Account
+    </a>
+
+    <br><br>
+
+    <a href="/creator-login">
+        Already Have an Account? Login
+    </a>
+
+</div>
+
+    <section class="stats">
+
+        <div class="card">
+            <h3>Total Visitors</h3>
+            <h2>{{ total_visitors }}</h2>
+        </div>
+
+        <div class="card">
+            <h3>Total Staff</h3>
+            <h2>{{ total_staff }}</h2>
+        </div>
+
+        <div class="card">
+            <h3>Locations</h3>
+            <h2>{{ total_locations }}</h2>
+        </div>
+
+        <div class="card">
+            <h3>Emergency Reports</h3>
+            <h2>{{ total_reports }}</h2>
+        </div>
+
+        <div class="card">
+            <h3>Pending Reports</h3>
+            <h2>{{ pending_reports }}</h2>
+        </div>
+
+        <div class="card">
+            <h3>Resolved Reports</h3>
+            <h2>{{ resolved_reports }}</h2>
+        </div>
+
+    </section>
+
+    <h2>Management Modules</h2>
+    <a href="/meeting-creator" class="module">
+    <h3>👤 Meeting Creator</h3>
+    <p>Create New Account or Login</p>
+</a>
+
+    <section class="modules">
+        <a href="{{ url_for('creator_register') }}">
+    Create New Account
+</a>
+
+<a href="{{ url_for('creator_login') }}">
+    Already Have an Account? Login
+</a>
+
+        <a href="{{ url_for('events') }}" class="module">
+    <h3>📅 Event Management</h3>
+    <p>Create and manage meetings.</p>
+</a>
+
+        <a href="/staff" class="module">
+            <h3>👮 Staff Management</h3>
+            <p>Manage police and volunteers.</p>
+        </a>
+
+        <a href="/locations" class="module">
+            <h3>📍 Location Management</h3>
+            <p>Manage emergency locations.</p>
+        </a>
+
+        <a href="/reports" class="module">
+            <h3>🚨 Emergency Management</h3>
+            <p>Monitor emergency reports.</p>
+        </a>
+
+        <a href="/map" class="module">
+            <h3>🗺️ CrowdSafe Map</h3>
+            <p>View emergency locations.</p>
+        </a>
+
+        <a href="/offline-map" class="module">
+            <h3>📡 Offline Map</h3>
+            <p>Manage offline maps.</p>
+        </a>
+<a href="{{ url_for('admin_logout') }}">Logout</a>
+    </section>
+
+</main>
+
+</body>
+</html>

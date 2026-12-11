@@ -1,0 +1,356 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CrowdSafe - Emergency Map</title>
+
+   <link rel="stylesheet"
+href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f6fa;
+        }
+
+        header {
+            background: #172554;
+            color: white;
+            padding: 18px 25px;
+        }
+
+        .container {
+            padding: 20px;
+        }
+
+       #map {
+    height: 550px !important;
+    width: 100% !important;
+    display: block !important;
+    background: #e2e8f0;
+    border-radius: 12px;
+    border: 1px solid #ddd;
+    z-index: 1;
+}
+
+        .back {
+            color: white;
+            text-decoration: none;
+            float: right;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h2>CrowdSafe - Emergency Navigation</h2>
+    <a href="{{ url_for('public_meeting') }}">
+    Back to Meeting Dashboard
+</a>
+</header>
+
+<div class="container">
+    <h3>Emergency Locations Map</h3>
+    <p>View medical centres, police stations and other emergency facilities.</p>
+
+<div class="map-filters">
+    <button onclick="filterLocations('all')">All</button>
+    <button onclick="filterLocations('medical')">Hospitals</button>
+    <button onclick="filterLocations('police')">Police</button>
+    <button onclick="filterLocations('water')">Water</button>
+    <button onclick="filterLocations('fire')">Fire</button>
+    <button onclick="filterLocations('other')">Other</button>
+   <button onclick="filterLocations('exit')">
+    🚪 Emergency Exits
+</button>
+</div>
+
+<div style="margin-bottom:15px;">
+    <button onclick="getCurrentLocation()">
+    📍 My Current Location
+</button>
+
+<span id="gpsStatus">Location not detected</span>
+</div>
+
+<div id="map"></div>
+
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+console.log("Leaflet status:", typeof L);
+</script>
+
+<script id="locations-data" type="application/json">{{ locations | tojson | safe }}</script>
+
+<script>
+alert("CrowdSafe Map JavaScript Started!");
+// Initialize map
+var map = L.map('map').setView([11.3410, 77.7172], 14);
+map.whenReady(function () {
+    setTimeout(function () {
+        map.invalidateSize();
+    }, 300);
+});
+
+// Load map tiles (No API key required)
+
+L.tileLayer(
+    'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
+    {
+        attribution: '&copy; OpenStreetMap contributors',
+        maxZoom: 19
+    }
+).addTo(map);
+
+// Load emergency locations from Flask
+const locations = JSON.parse(document.getElementById('locations-data').textContent || '[]');
+
+console.log("Emergency locations:", locations);
+
+console.table(locations.map(function(location) {
+    return {
+        name: location.name,
+        category: location.category,
+        latitude: location.latitude,
+        longitude: location.longitude
+    };
+}));
+// Get category colour
+function getLocationColor(category) {
+    const type = (category || '').toLowerCase();
+
+    if (type.includes('exit')) return '#dc2626';
+    if (type.includes('hospital') || type.includes('medical')) return '#16a34a';
+    if (type.includes('police')) return '#2563eb';
+    if (type.includes('water')) return '#06b6d4';
+    if (type.includes('fire')) return '#f97316';
+
+    return '#9333ea';
+}
+
+// Make popup text safe
+function escapeHTML(value) {
+    return String(value ?? '').replace(/[&<>"']/g, function(char) {
+        return {
+            '&': '&amp;',
+            '<': '&lt;',
+            '>': '&gt;',
+            '"': '&quot;',
+            "'": '&#39;'
+        }[char];
+    });
+}
+
+// Store all emergency markers
+const emergencyMarkers = [];
+
+// Create markers only once
+locations.forEach(function(location) {
+
+    const lat = Number(location.latitude);
+    const lng = Number(location.longitude);
+
+    if (
+        location.latitude === null ||
+        location.longitude === null ||
+        location.latitude === '' ||
+        location.longitude === '' ||
+        !Number.isFinite(lat) ||
+        !Number.isFinite(lng) ||
+        lat < -90 || lat > 90 ||
+        lng < -180 || lng > 180
+    ) {
+        return;
+    }
+
+    const category = (location.category || '').toLowerCase();
+    const color = getLocationColor(category);
+
+    const marker = L.circleMarker([lat, lng], {
+        radius: 10,
+        color: color,
+        fillColor: color,
+        fillOpacity: 0.85,
+        weight: 2
+    }).addTo(map);
+
+    marker.bindPopup(
+        '<b>' + escapeHTML(location.name) + '</b><br>' +
+        'Category: ' + escapeHTML(location.category)
+    );
+
+    emergencyMarkers.push({
+        id: String(location.id),
+        marker: marker,
+        category: category
+    });
+});
+
+console.log("Total markers:", emergencyMarkers.length);
+
+// Filter locations
+function filterLocations(type) {
+
+    emergencyMarkers.forEach(function(item) {
+
+        const category = item.category;
+        let matches = false;
+
+        if (type === 'all') {
+            matches = true;
+        }
+        else if (type === 'medical') {
+            matches =
+                category.includes('hospital') ||
+                category.includes('medical');
+        }
+        else if (type === 'police') {
+            matches = category.includes('police');
+        }
+        else if (type === 'water') {
+            matches = category.includes('water');
+        }
+        else if (type === 'fire') {
+            matches = category.includes('fire');
+        }
+        else if (type === 'exit') {
+            matches = category.includes('exit');
+        }
+        else if (type === 'other') {
+            matches = !(
+                category.includes('hospital') ||
+                category.includes('medical') ||
+                category.includes('police') ||
+                category.includes('water') ||
+                category.includes('fire') ||
+                category.includes('exit')
+            );
+        }
+
+        if (matches) {
+            if (!map.hasLayer(item.marker)) {
+                item.marker.addTo(map);
+            }
+        } else {
+            if (map.hasLayer(item.marker)) {
+                map.removeLayer(item.marker);
+            }
+        }
+    });
+}
+
+// Open selected location from another page
+const params = new URLSearchParams(window.location.search);
+const selectedId = params.get('focus');
+
+if (selectedId) {
+
+    const selectedLocation = emergencyMarkers.find(
+        item => item.id === selectedId
+    );
+
+    if (selectedLocation) {
+        map.setView(
+            selectedLocation.marker.getLatLng(),
+            18
+        );
+
+        selectedLocation.marker.openPopup();
+    }
+}
+
+window.filterLocations = function(type) {
+
+    console.log("Selected filter:", type);
+
+    emergencyMarkers.forEach(function(item) {
+
+        const category = item.category;
+
+        let matches = false;
+
+        if (type === 'all') {
+            matches = true;
+        } else if (type === 'medical') {
+            matches = category.includes('hospital') ||
+                      category.includes('medical');
+        } else if (type === 'police') {
+            matches = category.includes('police');
+        } else if (type === 'water') {
+            matches = category.includes('water');
+        } else if (type === 'fire') {
+            matches = category.includes('fire');
+        } else if (type === 'exit') {
+            matches = category.includes('exit');
+        } else if (type === 'other') {
+            matches = !['hospital', 'medical', 'police',
+                        'water', 'fire', 'exit']
+                        .some(word => category.includes(word));
+        }
+
+        if (matches) {
+            item.marker.addTo(map);
+        } else {
+            map.removeLayer(item.marker);
+        }
+    });
+};
+
+let currentLocationMarker = null;
+
+window.getCurrentLocation = function() {
+
+    const status = document.getElementById('gpsStatus');
+
+    if (!navigator.geolocation) {
+        status.textContent = "GPS not supported";
+        return;
+    }
+
+    status.textContent = "Detecting location...";
+
+    navigator.geolocation.getCurrentPosition(
+
+        function(position) {
+
+            const lat = position.coords.latitude;
+            const lng = position.coords.longitude;
+
+            if (currentLocationMarker) {
+                map.removeLayer(currentLocationMarker);
+            }
+
+            currentLocationMarker = L.circleMarker(
+                [lat, lng],
+                {
+                    radius: 10,
+                    color: "#ffffff",
+                    weight: 3,
+                    fillColor: "#2563eb",
+                    fillOpacity: 1
+                }
+            ).addTo(map);
+
+            currentLocationMarker
+                .bindPopup("<b>Your Current Location</b>")
+                .openPopup();
+
+            map.setView([lat, lng], 16);
+
+            status.textContent = "Location detected!";
+        },
+
+        function(error) {
+            status.textContent =
+                "Location permission denied or unavailable.";
+        }
+    );
+};
+
+
+</script>

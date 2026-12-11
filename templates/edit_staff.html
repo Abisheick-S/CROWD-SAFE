@@ -1,0 +1,84 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Staff - CrowdSafe</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            padding: 30px;
+        }
+
+        .card {
+            max-width: 550px;
+            margin: 40px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+        }
+
+        h2 { color: #1d4ed8; }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            box-sizing: border-box;
+        }
+
+        button, a {
+            display: inline-block;
+            padding: 12px 18px;
+            border: none;
+            border-radius: 6px;
+            background: #2563eb;
+            color: white;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        a { background: #64748b; }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h2>Edit Staff Details</h2>
+
+    <form method="POST">
+
+        <label>Staff Name</label>
+        <input type="text" name="name"
+               value="{{ member.name }}" required>
+
+        <label>Staff Role</label>
+        <select name="role" required>
+            {% for role in [
+                'Police Officer',
+                'Medical Staff',
+                'Security Personnel',
+                'Volunteer'
+            ] %}
+                <option value="{{ role }}"
+                    {% if member.role == role %}selected{% endif %}>
+                    {{ role }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <label>Phone Number</label>
+        <input type="tel" name="phone"
+               value="{{ member.phone or '' }}">
+
+        <button type="submit">Save Changes</button>
+        <a href="/staff">Cancel</a>
+
+    </form>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,168 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CrowdSafe - Public Meeting</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            color: #172554;
+        }
+
+        header {
+            background: #172554;
+            color: white;
+            padding: 22px;
+            text-align: center;
+        }
+
+        .container {
+            max-width: 750px;
+            margin: 30px auto;
+            padding: 20px;
+        }
+
+        .meeting-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px #ddd;
+        }
+
+        .item {
+            padding: 12px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .feature {
+            background: white;
+            padding: 22px;
+            text-align: center;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px #ddd;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #64748b;
+        }
+    </style>
+</head>
+
+<body>
+
+
+
+<header>
+    <h1>🛡️ CrowdSafe</h1>
+    <p>Public Meeting Dashboard</p>
+
+    <a href="/" style="
+        display: inline-block;
+        background: white;
+        color: #172554;
+        padding: 12px 25px;
+        border-radius: 8px;
+        text-decoration: none;
+        font-weight: bold;
+        margin-top: 15px;
+    ">
+        ← Back to Home
+    </a>
+</header>
+
+
+<div class="container">
+
+    <div class="meeting-card">
+
+        <h2>{{ meeting['event_name'] }}</h2>
+
+        <div class="item">
+            <strong>Meeting ID:</strong>
+            {{ meeting['id'] }}
+        </div>
+
+        <div class="item">
+            <strong>Location:</strong>
+            {{ meeting['location'] }}
+        </div>
+
+        <div class="item">
+            <strong>Meeting Date:</strong>
+            {{ meeting['event_date'] }}
+        </div>
+
+        <h3>Welcome to the Meeting!</h3>
+
+        <p>
+            You have successfully joined this meeting
+            using your CrowdSafe Access Code.
+        </p>
+
+    </div>
+
+    <h2>Meeting Services</h2>
+
+    <div class="features">
+
+       
+<a href="{{ url_for('emergency_map') }}"
+   style="text-decoration:none; color:inherit;">
+
+    <div class="feature">
+        <h3>📍 Event Map</h3>
+        <p>View meeting locations</p>
+        <strong>Open Map →</strong>
+    </div>
+
+</a>
+
+
+        
+<a href="{{ url_for('public_report') }}"
+   style="text-decoration:none; color:inherit;">
+
+    <div class="feature">
+        <h3>🚨 Emergency Report</h3>
+        <p>Report an emergency or request help</p>
+        <strong>Submit Report →</strong>
+    </div>
+
+</a>
+
+<a href="{{ url_for('public_contacts') }}"
+   style="text-decoration:none; color:inherit;">
+
+    <div class="feature">
+        <h3>📞 Emergency Contacts</h3>
+        <p>Ambulance, Police and Fire Emergency Numbers</p>
+        <strong>View Emergency Contacts →</strong>
+    </div>
+
+</a>
+
+    </div>
+
+</div>
+
+<footer>
+    CrowdSafe - Smart Crowd Management System
+</footer>
+
+</body>
+</html>

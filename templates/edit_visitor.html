@@ -1,0 +1,81 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Visitor | CrowdSafe</title>
+
+    <style>
+        body {
+            background: #f3f6fb;
+            font-family: Arial, sans-serif;
+            padding: 35px;
+            color: #172b4d;
+        }
+
+        .panel {
+            background: white;
+            max-width: 500px;
+            margin: 50px auto;
+            padding: 30px;
+            border-radius: 14px;
+        }
+
+        input {
+            display: block;
+            width: 100%;
+            padding: 13px;
+            margin: 15px 0;
+            border: 1px solid #d5ddeb;
+            border-radius: 8px;
+            box-sizing: border-box;
+        }
+
+        button, a {
+            display: inline-block;
+            padding: 12px 18px;
+            border: none;
+            border-radius: 8px;
+            background: #2563eb;
+            color: white;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        a {
+            background: #64748b;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="panel">
+    <h2>✏ Edit Visitor</h2>
+
+    <form method="POST">
+        <label>Visitor Name</label>
+
+        <input
+            type="text"
+            name="name"
+            value="{{ visitor.name }}"
+            required
+        >
+
+        <label>Email Address</label>
+
+        <input
+            type="email"
+            name="email"
+            value="{{ visitor.email or '' }}"
+        >
+
+        <button type="submit">Save Changes</button>
+        <a href="/visitors">Cancel</a>
+    </form>
+</div>
+
+</body>
+</html>

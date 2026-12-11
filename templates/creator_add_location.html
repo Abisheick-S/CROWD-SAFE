@@ -1,0 +1,135 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Meeting Location</title>
+
+    <link rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            padding: 20px;
+            color: #1e293b;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+        }
+
+        #map {
+            height: 400px;
+            width: 100%;
+            border-radius: 10px;
+            margin: 15px 0;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0 18px;
+            box-sizing: border-box;
+        }
+
+        button {
+            background: #2563eb;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 15px;
+            color: #2563eb;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>📍 Add Emergency Location</h2>
+    <h3>{{ meeting['event_name'] }}</h3>
+
+    <p>Click on the map to select your meeting location.</p>
+
+    <div id="map"></div>
+
+    <p id="selected">No location selected yet.</p>
+
+    <form method="POST">
+
+        <label>Location Name</label>
+        <input type="text" name="name"
+               placeholder="Example: Near Main Gate" required>
+
+        <label>Category</label>
+        <select name="category" required>
+            <option value="">Select Category</option>
+            <option value="Medical Centre">Medical Centre</option>
+            <option value="Police Assistance">Police Assistance</option>
+            <option value="Food Counter">Food Counter</option>
+            <option value="Water Counter">Water Counter</option>
+            <option value="Emergency Exit">Emergency Exit</option>
+            <option value="Toilet">Toilet</option>
+        </select>
+
+        <input type="hidden" name="latitude" id="latitude">
+        <input type="hidden" name="longitude" id="longitude">
+
+        <button type="submit">Save Location</button>
+
+    </form>
+
+    <a class="back" href="{{ url_for('creator_locations') }}">
+        Back to Locations
+    </a>
+
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<script>
+    // Default map location: Erode
+    const map = L.map('map').setView([11.3410, 77.7172], 14);
+
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '&copy; OpenStreetMap contributors'
+    }).addTo(map);
+
+    let marker;
+
+    map.on('click', function(e) {
+
+        const lat = e.latlng.lat;
+        const lng = e.latlng.lng;
+
+        if (marker) {
+            map.removeLayer(marker);
+        }
+
+        marker = L.marker([lat, lng]).addTo(map);
+
+        document.getElementById("latitude").value = lat;
+        document.getElementById("longitude").value = lng;
+
+        document.getElementById("selected").innerText =
+            "Selected Location: " +
+            lat.toFixed(6) + ", " + lng.toFixed(6);
+    });
+</script>
+
+</body>
+</html>

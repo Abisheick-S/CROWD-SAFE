@@ -1,0 +1,85 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CrowdSafe Public Access</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #eef2f7;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            background: white;
+            padding: 35px;
+            width: 320px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 20px #ccc;
+        }
+
+        input {
+            width: 90%;
+            padding: 13px;
+            margin: 15px 0;
+            border: 1px solid #ccc;
+            border-radius: 7px;
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            background: #172554;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+
+        .error {
+            color: red;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>🛡️ CrowdSafe</h1>
+
+    <h3>Public Meeting Access</h3>
+
+    <p>Enter your Meeting Access Code</p>
+
+    <form method="POST">
+
+        <input
+            type="text"
+            name="access_code"
+            placeholder="Enter Access Code"
+            required
+        >
+
+        <button type="submit">
+            Join Meeting
+        </button>
+
+    </form>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <p class="error">{{ message }}</p>
+        {% endfor %}
+    {% endwith %}
+
+</div>
+
+</body>
+</html>

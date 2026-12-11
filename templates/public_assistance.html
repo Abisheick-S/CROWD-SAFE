@@ -1,0 +1,108 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CrowdSafe - Assistance</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f6fa;
+            color: #172554;
+        }
+
+        header {
+            background: #172554;
+            color: white;
+            text-align: center;
+            padding: 25px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 30px auto;
+            padding: 20px;
+        }
+
+        .location-card {
+            background: white;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px #00000015;
+        }
+
+        .location-card a {
+            color: #2563eb;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .back {
+            display: inline-block;
+            background: white;
+            color: #172554;
+            padding: 10px 18px;
+            border-radius: 7px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>🍽️ Water & Food Assistance</h1>
+    <p>Find available assistance locations</p>
+
+    <a href="{{ url_for('public_meeting') }}" class="back">
+        ← Back to Dashboard
+    </a>
+</header>
+
+<div class="container">
+
+    {% if assistance_locations %}
+
+        {% for location in assistance_locations %}
+
+        <div class="location-card">
+            <h2>
+                {% if 'water' in location['category']|lower %}
+                    💧
+                {% else %}
+                    🍽️
+                {% endif %}
+                {{ location['name'] }}
+            </h2>
+
+            <p>
+                <strong>Category:</strong>
+                {{ location['category'] }}
+            </p>
+
+            <a href="{{ url_for('emergency_map', focus=location['id']) }}">
+                📍 View on Map →
+            </a>
+        </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <div class="location-card">
+            <h2>No Assistance Locations Found</h2>
+            <p>Please contact the event administrator for assistance.</p>
+        </div>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>
+    

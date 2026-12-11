@@ -1,0 +1,128 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meeting Analytics - CrowdSafe</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 25px;
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            color: #1e293b;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        h1 {
+            color: #1e3a8a;
+        }
+
+        .meeting {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 18px;
+        }
+
+        .card {
+            background: white;
+            padding: 22px;
+            border-radius: 12px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.06);
+        }
+
+        .card h3 {
+            font-size: 15px;
+            color: #64748b;
+        }
+
+        .number {
+            font-size: 32px;
+            font-weight: bold;
+            color: #2563eb;
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 12px 20px;
+            background: #1e40af;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>📊 Meeting Analytics</h1>
+
+    <div class="meeting">
+        <h2>{{ meeting.event_name }}</h2>
+        <p>📍 {{ meeting.location }}</p>
+        <p>📅 {{ meeting.event_date }}</p>
+    </div>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>Total Locations</h3>
+            <div class="number">{{ total_locations }}</div>
+        </div>
+
+        <div class="card">
+            <h3>🏥 Medical Centres</h3>
+            <div class="number">{{ medical_count }}</div>
+        </div>
+
+        <div class="card">
+            <h3>👮 Police Assistance</h3>
+            <div class="number">{{ police_count }}</div>
+        </div>
+
+        <div class="card">
+            <h3>🍽️ Food & Water Counters</h3>
+            <div class="number">{{ food_water_count }}</div>
+        </div>
+
+        <div class="card">
+            <h3>🚪 Emergency Exits</h3>
+            <div class="number">{{ exit_count }}</div>
+        </div>
+
+        <div class="card">
+            <h3>🚨 Total Emergency Reports</h3>
+            <div class="number">{{ total_reports }}</div>
+        </div>
+
+        <div class="card">
+            <h3>⏳ Pending Reports</h3>
+            <div class="number">{{ pending_reports }}</div>
+        </div>
+
+    </div>
+
+    <a href="{{ url_for('creator_dashboard') }}" class="back">
+        ← Back to Creator Dashboard
+    </a>
+
+</div>
+
+</body>
+</html>

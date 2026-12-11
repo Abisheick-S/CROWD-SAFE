@@ -1,0 +1,155 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CrowdSafe | Event Management</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            margin: 0;
+            color: #172554;
+        }
+
+        header {
+            background: #172554;
+            color: white;
+            padding: 22px;
+        }
+
+        header a {
+            color: white;
+            text-decoration: none;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+            padding: 25px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 22px;
+            box-shadow: 0 3px 12px #0001;
+        }
+
+        input, button {
+            padding: 12px;
+            margin: 7px 0;
+            width: 100%;
+            border-radius: 7px;
+        }
+
+        input {
+            border: 1px solid #cbd5e1;
+        }
+
+        button {
+            background: #2563eb;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 14px;
+            border-bottom: 1px solid #ddd;
+            text-align: left;
+        }
+
+        th {
+            background: #eff6ff;
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>📅 CrowdSafe Event Management</h2>
+    <a href="/management">← Back to Management Dashboard</a>
+</header>
+
+<div class="container">
+
+    <div class="card">
+        <h2>➕ Create New Meeting</h2>
+
+        <form action="/events/add" method="POST">
+
+            <input type="text"
+                   name="event_name"
+                   placeholder="Meeting / Event Name"
+                   required>
+
+            <input type="text"
+                   name="location"
+                   placeholder="Event Location">
+
+            <input type="date"
+                   name="event_date">
+
+            <button type="submit">Create Event</button>
+
+        </form>
+    </div>
+
+    <div class="card">
+        <h2>📋 All Meetings</h2>
+
+        <div class="table-wrap">
+            <table>
+                <tr>
+                    <th>ID</th>
+                    <th>Event Name</th>
+                    <th>Location</th>
+                    <th>Date</th>
+                </tr>
+
+                {% for event in events %}
+                <tr>
+                    <td>{{ event.id }}</td>
+                    <td>{{ event.event_name }}</td>
+                    <td>{{ event.location or '-' }}</td>
+                    <td>{{ event.event_date or '-' }}</td>
+                </tr>
+
+                {% else %}
+                <tr>
+                    <td colspan="4">No events created yet.</td>
+                </tr>
+                {% endfor %}
+
+            </table>
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>

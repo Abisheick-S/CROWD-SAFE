@@ -1,0 +1,92 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CrowdSafe | Join Meeting</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            color: #172554;
+        }
+
+        header {
+            background: #172554;
+            color: white;
+            padding: 22px;
+        }
+
+        .container {
+            max-width: 450px;
+            margin: 60px auto;
+            padding: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 14px;
+            box-shadow: 0 4px 15px #0001;
+        }
+
+        input, button {
+            width: 100%;
+            padding: 14px;
+            margin: 10px 0;
+            box-sizing: border-box;
+            border-radius: 7px;
+        }
+
+        input {
+            border: 1px solid #cbd5e1;
+        }
+
+        button {
+            background: #2563eb;
+            color: white;
+            border: none;
+            font-weight: bold;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>🛡 CrowdSafe – Public User</h2>
+</header>
+
+<div class="container">
+    <div class="card">
+
+        <h2>Join Your Meeting</h2>
+        <p>Enter your details to view your meeting map.</p>
+
+        <form action="/join-event" method="POST">
+
+            <input type="text"
+                   name="username"
+                   placeholder="Enter Your Username"
+                   required>
+
+            <input type="text"
+                   name="access_code"
+                   placeholder="Enter Meeting Access Code"
+                   required>
+
+            <button type="submit">
+                View Meeting Map
+            </button>
+
+        </form>
+
+    </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,72 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meeting Emergency Locations</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            margin: 0;
+            padding: 25px;
+            color: #1e293b;
+        }
+        .container {
+            max-width: 900px;
+            margin: auto;
+        }
+        .header, .location-card {
+            background: white;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px #00000010;
+        }
+        h2 { color: #1e40af; }
+        .back {
+            display: inline-block;
+            background: #2563eb;
+            color: white;
+            padding: 10px 15px;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+        .empty { color: #64748b; }
+    </style>
+</head>
+<body>
+<div class="container">
+
+    <div class="header">
+        <h2>📍 Emergency Locations</h2>
+        <h3>{{ meeting['event_name'] }}</h3>
+        <a class="back" href="{{ url_for('creator_dashboard') }}">
+            Back to Dashboard
+        </a>
+        <br><br>
+
+<a class="back" href="{{ url_for('creator_add_location') }}">
+    + Add Emergency Location
+</a>
+    </div>
+
+    {% if locations %}
+        {% for location in locations %}
+        <div class="location-card">
+            <h3>{{ location['name'] }}</h3>
+            <p><strong>Category:</strong> {{ location['category'] }}</p>
+            <p><strong>Latitude:</strong> {{ location['latitude'] or 'Not added' }}</p>
+            <p><strong>Longitude:</strong> {{ location['longitude'] or 'Not added' }}</p>
+        </div>
+        {% endfor %}
+    {% else %}
+        <div class="location-card empty">
+            No emergency locations have been added for this meeting yet.
+        </div>
+    {% endif %}
+
+</div>
+</body>
+</html>

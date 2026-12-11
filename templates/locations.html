@@ -1,0 +1,288 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CrowdSafe - Emergency Locations</title>
+
+    <link rel="stylesheet"
+          href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            color: #1e293b;
+            padding: 30px;
+        }
+
+        .container { max-width: 1100px; margin: auto; }
+
+        .card {
+            background: white;
+            padding: 25px;
+            margin: 20px 0;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px #00000010;
+        }
+
+        h1 { color: #1d4ed8; }
+
+        input, select {
+            padding: 12px;
+            margin: 5px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+        }
+
+        button, .back {
+            padding: 12px 18px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        table { width: 100%; border-collapse: collapse; }
+
+        th, td {
+            padding: 13px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th { background: #eff6ff; }
+
+        .delete { background: #dc2626; }
+
+        .message { color: green; }
+
+        .table-wrapper { overflow-x: auto; }
+
+        #adminMap {
+            height: 420px;
+            width: 100%;
+            border-radius: 10px;
+            margin-top: 15px;
+        }
+
+        .map-help {
+            color: #475569;
+            font-size: 14px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Emergency Location Management</h1>
+
+    <a href="{{ url_for('management') }}" class="back">
+        ← Management Dashboard
+    </a>
+
+    {% with messages = get_flashed_messages() %}
+        {% for message in messages %}
+            <p class="message">{{ message }}</p>
+        {% endfor %}
+    {% endwith %}
+
+    <div class="card">
+
+        <h2>Add Meeting Emergency Location</h2>
+
+        <form action="{{ url_for('add_location') }}" method="POST">
+
+            <label>Select Meeting</label><br>
+
+            <select name="event_id" required>
+                <option value="">Choose Meeting</option>
+
+                {% for event in events %}
+                    <option value="{{ event.id }}">
+                        {{ event.event_name }}
+                    </option>
+                {% endfor %}
+            </select>
+
+            <br><br>
+
+            <label>Location Name</label><br>
+
+            <input type="text"
+                   name="name"
+                   placeholder="Example: Main Medical Centre"
+                   required>
+
+            <br><br>
+
+            <label>Category</label><br>
+
+            <select name="category" required>
+                <option value="">Select Category</option>
+                <option>Medical Centre</option>
+                <option>Police Assistance</option>
+                <option>Drinking Water</option>
+                <option>Food Counter</option>
+                <option>Toilet</option>
+                <option>Emergency Exit</option>
+            </select>
+
+            <br><br>
+
+            <h3>📍 Select Location on Map</h3>
+
+            <p class="map-help">
+                Click anywhere on the map to place a marker.
+            </p>
+
+            <div id="adminMap"></div>
+
+            <br>
+
+            <label>Latitude</label><br>
+            <input type="text" id="latitude"
+                   name="latitude" readonly required>
+
+            <br>
+
+            <label>Longitude</label><br>
+            <input type="text" id="longitude"
+                   name="longitude" readonly required>
+
+            <br><br>
+
+            <button type="submit">Save Meeting Location</button>
+
+        </form>
+
+    </div>
+
+    <div class="card">
+
+        <h2>Search Locations</h2>
+
+        <form action="{{ url_for('locations') }}" method="GET">
+
+            <input type="text"
+                   name="search"
+                   placeholder="Search location"
+                   value="{{ search }}">
+
+            <button type="submit">Search</button>
+
+            <a href="{{ url_for('locations') }}">Clear</a>
+
+        </form>
+
+    </div>
+
+    <div class="card">
+
+        <h2>Registered Emergency Locations</h2>
+
+        <div class="table-wrapper">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Category</th>
+                        <th>Meeting</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for location in locations %}
+
+                    <tr>
+                        <td>{{ location.id }}</td>
+                        <td>{{ location.name }}</td>
+                        <td>{{ location.category }}</td>
+                        <td>{{ location.event_name or 'Not assigned' }}</td>
+
+                        <td>
+                            <a href="/locations/edit/{{ location.id }}">
+                                Edit
+                            </a>
+
+                            <form action="/locations/delete/{{ location.id }}"
+                                  method="POST"
+                                  style="display:inline"
+                                  onsubmit="return confirm('Delete this location?')">
+
+                                <button class="delete" type="submit">
+                                    Delete
+                                </button>
+
+                            </form>
+                        </td>
+                    </tr>
+
+                    {% else %}
+
+                    <tr>
+                        <td colspan="5">No locations found.</td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<script>
+
+    // Initialize Administrator Map
+    var adminMap = L.map('adminMap').setView([11.6643, 78.1460], 14);
+
+   L.tileLayer(
+    'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
+    {
+        attribution: '© OpenStreetMap'
+    }
+).addTo(adminMap);
+    var selectedMarker = null;
+
+    // Click map to select location
+    adminMap.on('click', function(e) {
+
+        var lat = e.latlng.lat;
+        var lng = e.latlng.lng;
+
+        document.getElementById('latitude').value = lat.toFixed(6);
+        document.getElementById('longitude').value = lng.toFixed(6);
+
+        if (selectedMarker) {
+            adminMap.removeLayer(selectedMarker);
+        }
+
+        selectedMarker = L.marker([lat, lng]).addTo(adminMap);
+
+        selectedMarker.bindPopup(
+            'Selected Meeting Location'
+        ).openPopup();
+
+    });
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,98 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CrowdSafe - Emergency Contacts</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f6fa;
+            color: #172554;
+        }
+
+        header {
+            background: #172554;
+            color: white;
+            text-align: center;
+            padding: 25px;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: 30px auto;
+            padding: 20px;
+        }
+
+        .contact-card {
+            background: white;
+            padding: 22px;
+            margin-bottom: 18px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px #00000015;
+        }
+
+        .contact-card h2 {
+            margin-top: 0;
+        }
+
+        .call {
+            display: inline-block;
+            background: #16a34a;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 7px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .back {
+            display: inline-block;
+            background: white;
+            color: #172554;
+            padding: 10px 18px;
+            border-radius: 7px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>📞 Emergency Contacts</h1>
+    <p>Important emergency helpline numbers</p>
+
+    <a href="{{ url_for('public_meeting') }}" class="back">
+        ← Back to Dashboard
+    </a>
+</header>
+
+<div class="container">
+
+    <div class="contact-card">
+        <h2>🚨 Emergency Helpline</h2>
+        <p>Number: 112</p>
+        <a href="tel:112" class="call">Call 112</a>
+    </div>
+
+    <div class="contact-card">
+        <h2>🚑 Ambulance</h2>
+        <p>Number: 108</p>
+        <a href="tel:108" class="call">Call 108</a>
+    </div>
+
+    <div class="contact-card">
+        <h2>🔥 Fire & Rescue</h2>
+        <p>Number: 101</p>
+        <a href="tel:101" class="call">Call 101</a>
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>CrowdSafe Welcome</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial;
+            background: #f1f5f9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            background: white;
+            padding: 40px;
+            width: 350px;
+            text-align: center;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px #ccc;
+        }
+
+        h1 {
+            color: #1d4ed8;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 15px;
+            border: none;
+            border-radius: 7px;
+            background: #2563eb;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .login {
+            background: #0f172a;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>🛡 CrowdSafe</h1>
+
+    <p>Smart Crowd Management System</p>
+
+    <p>Welcome! Create your own meeting account.</p>
+
+    <button onclick="location.href='/creator-register'">
+        Create New Account
+    </button>
+
+    <button class="login"
+            onclick="location.href='/creator-login'">
+        Already Have an Account? Login
+    </button>
+
+</div>
+
+</body>
+</html>

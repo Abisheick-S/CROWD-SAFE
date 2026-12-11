@@ -1,0 +1,106 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meeting Emergency Reports</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            padding: 25px;
+            color: #1e293b;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        .header, .report-card {
+            background: white;
+            padding: 22px;
+            margin-bottom: 18px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px #0001;
+        }
+
+        h2 {
+            color: #1e40af;
+        }
+
+        .back {
+            display: inline-block;
+            background: #2563eb;
+            color: white;
+            padding: 10px 16px;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+
+        .status {
+            font-weight: bold;
+            color: #b45309;
+        }
+
+        .empty {
+            color: #64748b;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <h2>🚨 Emergency Reports</h2>
+
+        <h3>{{ meeting['event_name'] }}</h3>
+
+        <a class="back" href="{{ url_for('creator_dashboard') }}">
+            Back to Dashboard
+        </a>
+    </div>
+
+    {% if reports %}
+
+        {% for report in reports %}
+
+        <div class="report-card">
+
+            <h3>{{ report['report_type'] }}</h3>
+
+            <p>
+                <strong>Description:</strong>
+                {{ report['description'] }}
+            </p>
+
+            <p>
+                <strong>Status:</strong>
+                <span class="status">{{ report['status'] }}</span>
+            </p>
+
+            <p>
+                <strong>Reported Date:</strong>
+                {{ report['created_at'] }}
+            </p>
+
+        </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <div class="report-card empty">
+            No emergency reports received for this meeting yet.
+        </div>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>

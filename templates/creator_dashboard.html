@@ -1,0 +1,180 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CrowdSafe - Meeting Dashboard</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            color: #1e293b;
+        }
+
+        header {
+            background: #172554;
+            color: white;
+            padding: 20px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        header h2 {
+            margin: 0;
+        }
+
+        .logout {
+            background: #ef4444;
+            color: white;
+            padding: 10px 18px;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 30px auto;
+            padding: 20px;
+        }
+
+        .welcome {
+            margin-bottom: 25px;
+        }
+
+        .meeting-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.07);
+            margin-bottom: 25px;
+        }
+
+        .meeting-card h2 {
+            color: #1d4ed8;
+        }
+
+        .access-code {
+            background: #dbeafe;
+            padding: 15px;
+            border-radius: 8px;
+            font-size: 22px;
+            font-weight: bold;
+            color: #1e40af;
+            display: inline-block;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .menu-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.07);
+        }
+
+        .menu-card h3 {
+            color: #1e40af;
+        }
+
+        .menu-card p {
+            color: #64748b;
+        }
+
+        .menu-card a {
+            display: inline-block;
+            background: #2563eb;
+            color: white;
+            padding: 10px 15px;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #64748b;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>🛡 CrowdSafe Creator Dashboard</h2>
+    <a class="logout" href="{{ url_for('creator_logout') }}">
+        Logout
+    </a>
+</header>
+
+<div class="container">
+
+    <div class="welcome">
+        <h2>Welcome, {{ session.get('creator_username') }}!</h2>
+        <p>Manage your own meeting from this dashboard.</p>
+    </div>
+
+    <div class="meeting-card">
+
+        <h2>{{ meeting['event_name'] }}</h2>
+
+        <p><strong>Location:</strong>
+            {{ meeting['location'] }}
+        </p>
+
+        <p><strong>Meeting Date:</strong>
+            {{ meeting['event_date'] }}
+        </p>
+
+        <p><strong>Meeting Access Code:</strong></p>
+
+        <div class="access-code">
+            {{ meeting['access_code'] }}
+        </div>
+
+    </div>
+
+    <div class="grid">
+
+        
+<div class="menu-card">
+    <h3>📊 Meeting Analytics</h3>
+    <p>View your meeting information and statistics.</p>
+    <a href="{{ url_for('meeting_analytics') }}">View Analytics</a>
+</div>
+
+        <div class="menu-card">
+            <h3>🚨 Emergency Reports</h3>
+            <p>Manage emergency reports for your meeting.</p>
+            <a href="{{ url_for('creator_reports') }}">View Reports</a>
+        </div>
+
+        <div class="menu-card">
+            <h3>📍 Emergency Locations</h3>
+            <p>View emergency location information.</p>
+            <a href="{{ url_for('creator_locations') }}">View Locations</a>
+        </div>
+
+    </div>
+
+</div>
+
+<footer>
+    CrowdSafe - Smart Crowd Management System
+</footer>
+
+</body>
+</html>
