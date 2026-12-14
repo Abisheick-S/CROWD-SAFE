@@ -50,13 +50,17 @@
 
     <h2>Create Meeting Account</h2>
 
-    {% if error %}
-        <p class="error">{{ error }}</p>
+   {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+        {% for category, message in messages %}
+            {% if category == 'error' %}
+                <p class="error">{{ message }}</p>
+            {% else %}
+                <p class="success">{{ message }}</p>
+            {% endif %}
+        {% endfor %}
     {% endif %}
-
-    {% if success %}
-        <p class="success">{{ success }}</p>
-    {% endif %}
+{% endwith %}
 
     <form method="POST">
 
